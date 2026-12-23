@@ -501,13 +501,41 @@
       </section>
 
       <!-- One-Click Professional Presets Strip -->
-      <section class="flex flex-wrap items-center gap-2 px-1">
-        <span class="text-[11px] font-extrabold uppercase tracking-widest text-stone-500 mr-1">Presets:</span>
-        <button type="button" data-preset="podcast" class="preset-btn hw-btn active px-3.5 py-1.5 rounded-full text-xs font-bold">Podcast Pro</button>
-        <button type="button" data-preset="youtube" class="preset-btn hw-btn px-3.5 py-1.5 rounded-full text-xs font-semibold">YouTube Voiceover</button>
-        <button type="button" data-preset="broadcast" class="preset-btn hw-btn px-3.5 py-1.5 rounded-full text-xs font-semibold">Broadcast Radio</button>
-        <button type="button" data-preset="audiobook" class="preset-btn hw-btn px-3.5 py-1.5 rounded-full text-xs font-semibold">Audiobooks (ACX)</button>
-        <button type="button" data-preset="raw" class="preset-btn hw-btn px-3.5 py-1.5 rounded-full text-xs font-semibold">Studio Raw</button>
+      <section class="hw-chassis px-4 sm:px-5 py-3.5 space-y-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-[11px] font-extrabold uppercase tracking-widest text-stone-500 mr-1">Smart Presets:</span>
+          <button type="button" data-preset="podcast" class="preset-btn hw-btn active px-3.5 py-1.5 rounded-full text-xs font-bold">Podcast</button>
+          <button type="button" data-preset="youtube" class="preset-btn hw-btn px-3.5 py-1.5 rounded-full text-xs font-semibold">YouTube Vlog</button>
+          <button type="button" data-preset="film" class="preset-btn hw-btn px-3.5 py-1.5 rounded-full text-xs font-semibold">Short Film / Cinema</button>
+          <button type="button" data-preset="interview" class="preset-btn hw-btn px-3.5 py-1.5 rounded-full text-xs font-semibold">Interview / Clean Speech</button>
+          <button type="button" data-preset="asmr" class="preset-btn hw-btn px-3.5 py-1.5 rounded-full text-xs font-semibold">ASMR / Soft Voice</button>
+          <button type="button" data-preset="raw" class="preset-btn hw-btn px-3.5 py-1.5 rounded-full text-xs font-semibold">Reset Default</button>
+        </div>
+
+        <!-- Voice Control / Stem Isolation Mode -->
+        <div class="pt-2.5 border-t border-stone-300/60 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-[11px] font-extrabold uppercase tracking-widest text-stone-500 mr-1">Voice Control:</span>
+            <div class="hw-well p-1 rounded-xl inline-flex flex-wrap gap-1">
+              <button type="button" data-vc="normal" class="vc-btn hw-btn active px-3 py-1.5 rounded-lg text-xs font-bold">Normal (Full Mix)</button>
+              <button type="button" data-vc="voice" class="vc-btn hw-btn px-3 py-1.5 rounded-lg text-xs font-semibold">Voice Only (Remove BG)</button>
+              <button type="button" data-vc="bg" class="vc-btn hw-btn px-3 py-1.5 rounded-lg text-xs font-semibold">Background Only (Karaoke)</button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 min-w-[240px]">
+            <div class="flex-1 min-w-[160px]">
+              <div class="flex justify-between text-[10px] font-bold mb-1">
+                <span class="text-stone-600 uppercase tracking-wider">Isolation Strength</span>
+                <span id="isolationStrengthLabel" class="font-mono-num text-amber-700">85%</span>
+              </div>
+              <input id="isolationStrengthSlider" type="range" min="0" max="100" step="1" value="85" class="hw-slider" />
+            </div>
+          </div>
+        </div>
+        <p class="text-[10px] text-stone-500">
+          Note: Vocal/background separation runs 100% locally in your browser using DSP mid-side phase cancellation &amp; spectral filtering (best results on stereo tracks).
+        </p>
       </section>
 
       <!-- 4. TABBED HARDWARE RACK: CLEANUP & TONE -->
@@ -642,6 +670,21 @@
 
           <!-- TONE PANEL -->
           <div id="panelTone" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- Voice Character Modes -->
+            <div class="lg:col-span-12 hw-well p-4 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <div class="text-xs font-extrabold uppercase tracking-widest text-stone-800">Voice Character</div>
+                <div class="text-[11px] text-stone-500">Sculpted tone profiles applied in real time &amp; on export</div>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" data-char="natural" class="char-btn hw-btn px-3.5 py-1.5 rounded-full text-xs font-semibold">Natural</button>
+                <button type="button" data-char="soft" class="char-btn hw-btn px-3.5 py-1.5 rounded-full text-xs font-semibold">Soft</button>
+                <button type="button" data-char="high" class="char-btn hw-btn px-3.5 py-1.5 rounded-full text-xs font-semibold">High</button>
+                <button type="button" data-char="heavy" class="char-btn hw-btn active px-3.5 py-1.5 rounded-full text-xs font-bold">Heavy</button>
+                <button type="button" data-char="thin" class="char-btn hw-btn px-3.5 py-1.5 rounded-full text-xs font-semibold">Thin</button>
+              </div>
+            </div>
+
             <!-- Voice EQ -->
             <div class="lg:col-span-6 hw-well p-5 space-y-4">
               <div class="flex items-center gap-3">
@@ -935,6 +978,8 @@
       const eqAirLabel = $('eqAirLabel');
       const lowCutFreqSlider = $('lowCutFreqSlider');
       const lowCutFreqLabel = $('lowCutFreqLabel');
+      const isolationStrengthSlider = $('isolationStrengthSlider');
+      const isolationStrengthLabel = $('isolationStrengthLabel');
 
       const wavQualityGroup = $('wavQualityGroup');
       const mp3QualityGroup = $('mp3QualityGroup');
@@ -959,11 +1004,15 @@
         leveler: true,
         roomTone: false,
         // Skip Silence
-        skipSilence: false,
-        silenceThresholdDb: -35,
+        skipSilence: true,
+        silenceThresholdDb: -38,
         silenceMinPauseMs: 450,
         silencePaddingMs: 50,
+        // Voice Control / Stem Isolation
+        voiceControl: 'normal', // 'normal' | 'voice' | 'bg'
+        isolationStrength: 85,  // 0..100
         // Tone
+        voiceChar: 'heavy',     // 'natural' | 'soft' | 'high' | 'heavy' | 'thin'
         voiceEq: true,
         eqWarmth: 2.5,
         eqPresence: 3.0,
@@ -976,7 +1025,7 @@
         bitDepth: 16,
         mp3Kbps: 192,
         sampleRate: 48000,
-        channels: 2,
+        channels: 1,
         targetLufs: -16,
         peakLimit: -1
       };
@@ -985,30 +1034,55 @@
 
       const PRESETS = {
         podcast: {
-          noise: true, noiseStrength: -85, clicks: true, deEsser: true, leveler: true, roomTone: false,
-          voiceEq: true, eqWarmth: 2.5, eqPresence: 3.0, eqAir: 2.0, lowCut: true, lowCutFreq: 85, deBreath: true,
-          targetLufs: -16, peakLimit: -1
+          voiceControl: 'normal', isolationStrength: 85,
+          noise: true, noiseStrength: -45, clicks: true, deEsser: true, leveler: true, roomTone: false,
+          skipSilence: true, silenceThresholdDb: -38,
+          voiceChar: 'heavy', voiceEq: true, eqWarmth: 2.5, eqPresence: 3.0, eqAir: 2.0, lowCut: true, lowCutFreq: 85, deBreath: true,
+          format: 'wav', bitDepth: 16, sampleRate: 48000, channels: 1, targetLufs: -16, peakLimit: -1
         },
         youtube: {
-          noise: true, noiseStrength: -75, clicks: true, deEsser: true, leveler: true, roomTone: false,
-          voiceEq: true, eqWarmth: 1.5, eqPresence: 4.0, eqAir: 3.0, lowCut: true, lowCutFreq: 95, deBreath: true,
-          targetLufs: -14, peakLimit: -1
+          voiceControl: 'normal', isolationStrength: 85,
+          noise: true, noiseStrength: -35, clicks: true, deEsser: true, leveler: true, roomTone: false,
+          skipSilence: true, silenceThresholdDb: -35,
+          voiceChar: 'high', voiceEq: true, eqWarmth: 1.5, eqPresence: 3.5, eqAir: 2.5, lowCut: true, lowCutFreq: 95, deBreath: true,
+          format: 'mp3', mp3Kbps: 192, sampleRate: 48000, channels: 2, targetLufs: -14, peakLimit: -1
         },
-        broadcast: {
-          noise: true, noiseStrength: -80, clicks: true, deEsser: true, leveler: true, roomTone: false,
-          voiceEq: true, eqWarmth: 4.0, eqPresence: 3.5, eqAir: 2.5, lowCut: true, lowCutFreq: 100, deBreath: true,
-          targetLufs: -14, peakLimit: -3
+        film: {
+          voiceControl: 'normal', isolationStrength: 85,
+          noise: true, noiseStrength: -20, clicks: false, deEsser: true, leveler: false, roomTone: true,
+          skipSilence: false,
+          voiceChar: 'soft', voiceEq: true, eqWarmth: 1.5, eqPresence: 1.5, eqAir: 1.0, lowCut: true, lowCutFreq: 70, deBreath: true,
+          format: 'wav', bitDepth: 24, sampleRate: 48000, channels: 2, targetLufs: -16, peakLimit: -1
         },
-        audiobook: {
-          noise: true, noiseStrength: -70, clicks: true, deEsser: true, leveler: true, roomTone: true,
-          voiceEq: true, eqWarmth: 2.0, eqPresence: 2.0, eqAir: 1.0, lowCut: true, lowCutFreq: 80, deBreath: false,
-          targetLufs: -19, peakLimit: -3
+        interview: {
+          voiceControl: 'voice', isolationStrength: 90,
+          noise: true, noiseStrength: -60, clicks: true, deEsser: true, leveler: true, roomTone: false,
+          skipSilence: true, silenceThresholdDb: -36,
+          voiceChar: 'natural', voiceEq: true, eqWarmth: 1.0, eqPresence: 2.5, eqAir: 1.5, lowCut: true, lowCutFreq: 100, deBreath: true,
+          format: 'wav', bitDepth: 16, sampleRate: 48000, channels: 1, targetLufs: -16, peakLimit: -1
+        },
+        asmr: {
+          voiceControl: 'normal', isolationStrength: 80,
+          noise: true, noiseStrength: -15, clicks: true, deEsser: true, leveler: false, roomTone: true,
+          skipSilence: false,
+          voiceChar: 'soft', voiceEq: true, eqWarmth: 1.0, eqPresence: 1.0, eqAir: 1.5, lowCut: false, lowCutFreq: 60, deBreath: false,
+          format: 'wav', bitDepth: 24, sampleRate: 48000, channels: 2, targetLufs: -19, peakLimit: -3
         },
         raw: {
+          voiceControl: 'normal', isolationStrength: 0,
           noise: false, noiseStrength: 0, clicks: false, deEsser: false, leveler: false, roomTone: false,
-          voiceEq: false, eqWarmth: 0, eqPresence: 0, eqAir: 0, lowCut: false, lowCutFreq: 80, deBreath: false,
-          targetLufs: -16, peakLimit: -1
+          skipSilence: false,
+          voiceChar: 'natural', voiceEq: false, eqWarmth: 0, eqPresence: 0, eqAir: 0, lowCut: false, lowCutFreq: 80, deBreath: false,
+          format: 'wav', bitDepth: 16, sampleRate: 48000, channels: 2, targetLufs: -16, peakLimit: -1
         }
+      };
+
+      const CHAR_PROFILES = {
+        natural: { label: 'Natural', hp: 20, lowFreq: 150, lowGain: 0, midFreq: 2000, midQ: 1.0, midGain: 0, highFreq: 6000, highGain: 0, compThresh: 0, compRatio: 1 },
+        soft:    { label: 'Soft',    hp: 40, lowFreq: 280, lowGain: -2.0, midFreq: 2500, midQ: 0.9, midGain: -1.5, highFreq: 5500, highGain: -3.5, compThresh: -24, compRatio: 2.2 },
+        high:    { label: 'High',    hp: 95, lowFreq: 150, lowGain: -3.0, midFreq: 3200, midQ: 1.0, midGain: 1.5, highFreq: 6000, highGain: 3.0, compThresh: -20, compRatio: 2.5 },
+        heavy:   { label: 'Heavy',   hp: 50, lowFreq: 120, lowGain: 4.5, midFreq: 2500, midQ: 1.1, midGain: 2.5, highFreq: 8000, highGain: 1.0, compThresh: -22, compRatio: 4.2 },
+        thin:    { label: 'Thin',    hp: 220, lowFreq: 350, lowGain: -4.0, midFreq: 2000, midQ: 1.6, midGain: 4.0, highFreq: 5000, highGain: -2.5, compThresh: -18, compRatio: 3.0 }
       };
 
       // Audio engine references
@@ -1210,32 +1284,44 @@
         if (keeps.length === 0) return buffer;
 
         let outLen = 0;
-        for (const [s, e] of keeps) outLen += (e - s);
-        const ctx = ensureAudioCtx();
-        const out = ctx.createBuffer(numCh, Math.max(1, outLen), sr);
+        for (let k = 0; k < keeps.length; k++) {
+          const segLen = keeps[k][1] - keeps[k][0];
+          outLen += segLen;
+          if (k > 0) outLen -= Math.min(xfade, segLen, keeps[k - 1][1] - keeps[k - 1][0]);
+        }
+        outLen = Math.max(1, outLen);
 
+        const ctx = ensureAudioCtx();
+        const out = ctx.createBuffer(numCh, outLen, sr);
         for (let c = 0; c < numCh; c++) {
           const src = buffer.getChannelData(c);
           const dst = out.getChannelData(c);
-          let w = 0;
+          let writePos = 0;
           for (let k = 0; k < keeps.length; k++) {
             const [s, e] = keeps[k];
             const segLen = e - s;
-            for (let i = 0; i < segLen; i++) {
-              let v = src[s + i];
-              if (k > 0 && i < xfade) v *= (i / xfade);
-              if (k < keeps.length - 1 && i >= segLen - xfade) v *= ((segLen - 1 - i) / xfade);
-              dst[w++] = v;
+            const overlap = k > 0 ? Math.min(xfade, segLen, keeps[k - 1][1] - keeps[k - 1][0], writePos) : 0;
+            if (overlap > 0) {
+              for (let i = 0; i < overlap; i++) {
+                const t = i / overlap;
+                const pos = writePos - overlap + i;
+                dst[pos] = dst[pos] * (1 - t) + src[s + i] * t;
+              }
+              dst.set(src.subarray(s + overlap, e), writePos);
+              writePos += segLen - overlap;
+            } else {
+              dst.set(src.subarray(s, e), writePos);
+              writePos += segLen;
             }
           }
         }
         return out;
       }
 
-      // ---------- DSP: Time-Domain Cleanup (De-Click, Bidirectional Noise Control, De-Breath) ----------
+      // ---------- DSP: Time-Domain Cleanup (Stem Isolation, De-Click, Bidirectional Noise Control, De-Breath) ----------
       function buildCleanedBuffer(srcBuffer, cfg) {
         if (!srcBuffer) return null;
-        if (!cfg.noise && !cfg.clicks && !cfg.deBreath && !cfg.roomTone) return srcBuffer;
+        if (cfg.voiceControl === 'normal' && !cfg.noise && !cfg.clicks && !cfg.deBreath && !cfg.roomTone) return srcBuffer;
 
         const ctx = ensureAudioCtx();
         const numCh = srcBuffer.numberOfChannels;
@@ -1248,6 +1334,30 @@
         for (let c = 0; c < numCh; c++) {
           const copy = new Float32Array(srcBuffer.getChannelData(c));
           chData.push(copy);
+        }
+
+        // 0. Voice Control / Stem Isolation (Mid-Side Phase Cancellation)
+        if (cfg.voiceControl !== 'normal' && cfg.isolationStrength > 0) {
+          const amt = cfg.isolationStrength / 100;
+          if (numCh >= 2) {
+            const L = chData[0];
+            const R = chData[1];
+            for (let i = 0; i < len; i++) {
+              const l = L[i];
+              const r = R[i];
+              if (cfg.voiceControl === 'voice') {
+                // Mid / Center extraction: 0.5*(L+R) suppresses wide stereo instruments
+                const mid = 0.5 * (l + r);
+                L[i] = l * (1 - amt) + mid * amt;
+                R[i] = r * (1 - amt) + mid * amt;
+              } else if (cfg.voiceControl === 'bg') {
+                // Side extraction: L - R phase-cancels center-panned vocals
+                const side = (l - r) * 0.75;
+                L[i] = l * (1 - amt) + side * amt;
+                R[i] = r * (1 - amt) + (-side) * amt;
+              }
+            }
+          }
         }
 
         // 1. De-Clicker: Detect & interpolate sharp single-sample transient pops
@@ -1270,9 +1380,11 @@
         const isReduce = cfg.noise && cfg.noiseStrength < 0;
         const isIncrease = cfg.noise && cfg.noiseStrength > 0;
         const reduceAmt = isReduce ? Math.abs(cfg.noiseStrength) / 100 : 0;
+        const extraVoiceGate = (cfg.voiceControl === 'voice') ? 0.4 * (cfg.isolationStrength / 100) : 0;
+        const effectiveReduce = Math.min(1, reduceAmt + extraVoiceGate);
         const increaseAmt = isIncrease ? cfg.noiseStrength / 100 : 0;
 
-        if (isReduce || cfg.deBreath) {
+        if (isReduce || extraVoiceGate > 0 || cfg.deBreath) {
           const frameSize = Math.floor(sr * 0.015);
           const numFrames = Math.ceil(len / frameSize);
           const frameRms = new Float32Array(numFrames);
@@ -1291,9 +1403,9 @@
           const sorted = Float32Array.from(frameRms).sort();
           const floorRms = Math.min(Math.max(sorted[Math.max(1, Math.floor(numFrames * 0.14))] || 0.002, 0.0012), 0.08);
 
-          const openTh = floorRms * (1.4 + reduceAmt * 2.5);
+          const openTh = floorRms * (1.4 + effectiveReduce * 2.6);
           const closeTh = openTh * 0.65;
-          const floorGain = isReduce ? dbToLinear(-34 * reduceAmt) : 1.0;
+          const floorGain = (isReduce || extraVoiceGate > 0) ? dbToLinear(-34 * effectiveReduce) : 1.0;
 
           // Breath zone sits slightly above noise floor
           const breathMax = openTh * 2.1;
@@ -1320,7 +1432,7 @@
             } else if (r >= closeTh || hold > 0) {
               target = 1.0;
               if (hold > 0) hold--;
-            } else if (isReduce) {
+            } else if (isReduce || extraVoiceGate > 0) {
               const ratio = Math.max(0, r / Math.max(closeTh, 1e-6));
               target = floorGain + (1 - floorGain) * Math.pow(ratio, 2.2);
             } else {
@@ -1361,9 +1473,30 @@
 
       // ---------- DSP: Web Audio Studio Chain ----------
       function buildStudioNodes(ctx, source, dest, cfg) {
+        const isoAmt = cfg.isolationStrength / 100;
+        const char = CHAR_PROFILES[cfg.voiceChar] || CHAR_PROFILES.natural;
+
+        // Voice Control Spectral Isolation filters
+        const vcHp = ctx.createBiquadFilter();
+        vcHp.type = 'highpass';
+        vcHp.frequency.value = (cfg.voiceControl === 'voice') ? (120 * isoAmt + 20 * (1 - isoAmt)) : 20;
+        vcHp.Q.value = 0.7;
+
+        const vcLp = ctx.createBiquadFilter();
+        vcLp.type = 'lowpass';
+        vcLp.frequency.value = (cfg.voiceControl === 'voice') ? (20000 - (12000 * isoAmt)) : 20000;
+        vcLp.Q.value = 0.7;
+
+        const vcNotch = ctx.createBiquadFilter();
+        vcNotch.type = 'peaking';
+        vcNotch.frequency.value = 1400; // Center of 300Hz-3.5kHz vocal band
+        vcNotch.Q.value = 0.65;
+        vcNotch.gain.value = (cfg.voiceControl === 'bg') ? (-18 * isoAmt) : 0;
+
+        // Low Cut
         const lowCut = ctx.createBiquadFilter();
         lowCut.type = 'highpass';
-        lowCut.frequency.value = cfg.lowCut ? cfg.lowCutFreq : 20;
+        lowCut.frequency.value = Math.max(cfg.lowCut ? cfg.lowCutFreq : 20, char.hp);
         lowCut.Q.value = 0.75;
 
         const hissFilter = ctx.createBiquadFilter();
@@ -1394,6 +1527,30 @@
         eqAir.frequency.value = 10000;
         eqAir.gain.value = cfg.voiceEq ? cfg.eqAir : 0;
 
+        // Voice Character EQ & Compressor
+        const charLow = ctx.createBiquadFilter();
+        charLow.type = 'lowshelf';
+        charLow.frequency.value = char.lowFreq;
+        charLow.gain.value = char.lowGain;
+
+        const charMid = ctx.createBiquadFilter();
+        charMid.type = 'peaking';
+        charMid.frequency.value = char.midFreq;
+        charMid.Q.value = char.midQ;
+        charMid.gain.value = char.midGain;
+
+        const charHigh = ctx.createBiquadFilter();
+        charHigh.type = 'highshelf';
+        charHigh.frequency.value = char.highFreq;
+        charHigh.gain.value = char.highGain;
+
+        const charComp = ctx.createDynamicsCompressor();
+        charComp.threshold.value = char.compThresh;
+        charComp.knee.value = 12;
+        charComp.ratio.value = char.compRatio;
+        charComp.attack.value = 0.01;
+        charComp.release.value = 0.16;
+
         // De-Esser notch/bell targeting 6.4 kHz harshness
         const deEsser = ctx.createBiquadFilter();
         deEsser.type = 'peaking';
@@ -1420,31 +1577,56 @@
         limiter.attack.value = 0.001;
         limiter.release.value = 0.05;
 
-        source.connect(lowCut);
+        source.connect(vcHp);
+        vcHp.connect(vcLp);
+        vcLp.connect(vcNotch);
+        vcNotch.connect(lowCut);
         lowCut.connect(hissFilter);
         hissFilter.connect(eqWarmth);
         eqWarmth.connect(eqMud);
         eqMud.connect(eqPresence);
         eqPresence.connect(eqAir);
-        eqAir.connect(deEsser);
+        eqAir.connect(charLow);
+        charLow.connect(charMid);
+        charMid.connect(charHigh);
+        charHigh.connect(charComp);
+        charComp.connect(deEsser);
         deEsser.connect(leveler);
         leveler.connect(makeup);
         makeup.connect(limiter);
         limiter.connect(dest);
 
-        return { lowCut, hissFilter, eqWarmth, eqMud, eqPresence, eqAir, deEsser, leveler, makeup, limiter };
+        return { vcHp, vcLp, vcNotch, lowCut, hissFilter, eqWarmth, eqMud, eqPresence, eqAir, charLow, charMid, charHigh, charComp, deEsser, leveler, makeup, limiter };
       }
 
       function updateLiveNodes() {
         if (!liveNodes || !audioCtx) return;
         const t = audioCtx.currentTime;
+        const isoAmt = state.isolationStrength / 100;
+        const char = CHAR_PROFILES[state.voiceChar] || CHAR_PROFILES.natural;
         const reduceAmt = (state.noise && state.noiseStrength < 0) ? Math.abs(state.noiseStrength) / 100 : 0;
-        liveNodes.lowCut.frequency.setTargetAtTime(state.lowCut ? state.lowCutFreq : 20, t, 0.02);
+
+        liveNodes.vcHp.frequency.setTargetAtTime((state.voiceControl === 'voice') ? (120 * isoAmt + 20 * (1 - isoAmt)) : 20, t, 0.02);
+        liveNodes.vcLp.frequency.setTargetAtTime((state.voiceControl === 'voice') ? (20000 - (12000 * isoAmt)) : 20000, t, 0.02);
+        liveNodes.vcNotch.gain.setTargetAtTime((state.voiceControl === 'bg') ? (-18 * isoAmt) : 0, t, 0.02);
+
+        liveNodes.lowCut.frequency.setTargetAtTime(Math.max(state.lowCut ? state.lowCutFreq : 20, char.hp), t, 0.02);
         liveNodes.hissFilter.frequency.setTargetAtTime(reduceAmt > 0 ? (16800 - reduceAmt * 4800) : 20000, t, 0.02);
         liveNodes.eqWarmth.gain.setTargetAtTime(state.voiceEq ? state.eqWarmth : 0, t, 0.02);
         liveNodes.eqMud.gain.setTargetAtTime(cfgMudGain(), t, 0.02);
         liveNodes.eqPresence.gain.setTargetAtTime(state.voiceEq ? state.eqPresence : 0, t, 0.02);
         liveNodes.eqAir.gain.setTargetAtTime(state.voiceEq ? state.eqAir : 0, t, 0.02);
+
+        liveNodes.charLow.frequency.setTargetAtTime(char.lowFreq, t, 0.02);
+        liveNodes.charLow.gain.setTargetAtTime(char.lowGain, t, 0.02);
+        liveNodes.charMid.frequency.setTargetAtTime(char.midFreq, t, 0.02);
+        liveNodes.charMid.Q.setTargetAtTime(char.midQ, t, 0.02);
+        liveNodes.charMid.gain.setTargetAtTime(char.midGain, t, 0.02);
+        liveNodes.charHigh.frequency.setTargetAtTime(char.highFreq, t, 0.02);
+        liveNodes.charHigh.gain.setTargetAtTime(char.highGain, t, 0.02);
+        liveNodes.charComp.threshold.setTargetAtTime(char.compThresh, t, 0.02);
+        liveNodes.charComp.ratio.setTargetAtTime(char.compRatio, t, 0.02);
+
         liveNodes.deEsser.gain.setTargetAtTime(state.deEsser ? -5.8 : 0, t, 0.02);
         liveNodes.leveler.threshold.setTargetAtTime(state.leveler ? -22 : 0, t, 0.02);
         liveNodes.leveler.ratio.setTargetAtTime(state.leveler ? 3.8 : 1, t, 0.02);
@@ -1729,22 +1911,27 @@
         silPadSlider.value = state.silencePaddingMs;
         silPadLabel.textContent = `${state.silencePaddingMs} ms`;
 
-        updateKnobUI(state.noiseStrength);
         eqWarmthSlider.value = state.eqWarmth;
-        eqPresenceSlider.value = state.eqPresence;
-        eqAirSlider.value = state.eqAir;
         eqWarmthLabel.textContent = `${state.eqWarmth >= 0 ? '+' : ''}${state.eqWarmth.toFixed(1)} dB`;
+        eqPresenceSlider.value = state.eqPresence;
         eqPresenceLabel.textContent = `${state.eqPresence >= 0 ? '+' : ''}${state.eqPresence.toFixed(1)} dB`;
+        eqAirSlider.value = state.eqAir;
         eqAirLabel.textContent = `${state.eqAir >= 0 ? '+' : ''}${state.eqAir.toFixed(1)} dB`;
-
         lowCutFreqSlider.value = state.lowCutFreq;
         lowCutFreqLabel.textContent = `${state.lowCutFreq} Hz`;
 
+        isolationStrengthSlider.value = state.isolationStrength;
+        isolationStrengthLabel.textContent = `${state.isolationStrength}%`;
+
+        document.querySelectorAll('.vc-btn').forEach(b => b.classList.toggle('active', b.dataset.vc === state.voiceControl));
+        document.querySelectorAll('.char-btn').forEach(b => b.classList.toggle('active', b.dataset.char === state.voiceChar));
+
+        // A/B bypass button state
         abBypassBtn.classList.toggle('active', !state.bypass);
-        abLabel.textContent = state.bypass ? 'BEFORE (ORIGINAL)' : 'AFTER (STUDIO)';
+        abLabel.textContent = state.bypass ? 'BEFORE (DRY)' : 'AFTER (STUDIO)';
         abDot.className = state.bypass ? 'w-2 h-2 rounded-full bg-stone-500' : 'w-2 h-2 rounded-full bg-stone-950';
 
-        // Export cards
+        // Export panel active cards
         document.querySelectorAll('.exp-format').forEach(b => b.classList.toggle('active', b.dataset.expFormat === state.format));
         document.querySelectorAll('.exp-bit').forEach(b => b.classList.toggle('active', Number(b.dataset.expBit) === state.bitDepth));
         document.querySelectorAll('.exp-kbps').forEach(b => b.classList.toggle('active', Number(b.dataset.expKbps) === state.mp3Kbps));
@@ -1757,54 +1944,54 @@
         mp3QualityGroup.classList.toggle('hidden', state.format !== 'mp3');
         downloadBtnLabel.textContent = `Download Processed ${state.format.toUpperCase()}`;
 
+        updateKnobUI(state.noiseStrength);
+        updateLiveNodes();
         updateSpecReadouts();
+        scheduleBufferRecompute();
       }
 
+      // ---------- Buffer Recompute (Debounced) ----------
       function scheduleBufferRecompute() {
         if (!originalBuffer) return;
         clearTimeout(recomputeTimer);
         recomputeTimer = setTimeout(() => {
+          if (!originalBuffer) return;
           processedPreviewBuffer = buildCleanedBuffer(originalBuffer, state);
           procPeaks = extractPeaks(processedPreviewBuffer, 190);
-          drawWaveform();
+          refreshSilentRegions();
           if (isPlaying && !state.bypass) {
+            const cur = getCurrentTime();
             stopPlayback(false);
+            pauseOffset = Math.min(originalBuffer.duration - 0.01, cur);
             startPlayback();
+          } else {
+            drawWaveform();
           }
-        }, 90);
+        }, 120);
       }
 
-      // Module toggle click handlers
+      // ---------- Module Switch Listeners ----------
       const MODULE_LABELS = {
-        noise: 'Background noise',
-        clicks: 'De-clicker',
-        deEsser: 'De-esser',
-        leveler: 'Voice leveler',
-        roomTone: 'Room tone',
-        skipSilence: 'Skip silence',
+        noise: 'Background Noise',
+        clicks: 'De-Clicker',
+        deEsser: 'De-Esser',
+        leveler: 'Leveler',
+        roomTone: 'Room Tone',
+        skipSilence: 'Skip Silence',
         voiceEq: 'Voice EQ',
-        lowCut: 'Low cut filter',
-        deBreath: 'De-breath'
+        lowCut: 'Low Cut',
+        deBreath: 'De-Breath'
       };
 
-      document.querySelectorAll('.hw-switch').forEach((btn) => {
+      document.querySelectorAll('.hw-switch[data-module]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const mod = btn.dataset.module;
+          if (!mod) return;
           state[mod] = !state[mod];
           state.bypass = false;
           syncAllUI();
-          if (mod === 'noise') {
-            const mode = state.noiseStrength < 0 ? `${state.noiseStrength}% Reduce` : state.noiseStrength > 0 ? `+${state.noiseStrength}% Increase` : '0% Neutral';
-            showToast(state.noise ? `Background Noise: ${mode}` : 'Background Noise: OFF', !state.noise);
-          } else {
-            showToast(`${MODULE_LABELS[mod]}: ${state[mod] ? 'ON' : 'OFF'}`, !state[mod]);
-          }
-          updateLiveNodes();
-          if (mod === 'skipSilence') {
-            refreshSilentRegions();
-          } else if (['noise', 'clicks', 'roomTone', 'deBreath'].includes(mod)) {
-            scheduleBufferRecompute();
-          }
+          if (mod === 'skipSilence') refreshSilentRegions();
+          showToast(`${MODULE_LABELS[mod] || mod}: ${state[mod] ? 'ON' : 'OFF'}`, !state[mod]);
         });
       });
 
@@ -1825,34 +2012,39 @@
         refreshSilentRegions();
       });
 
-      // Rotary Knob drag + wheel interaction (Bidirectional -100 to +100)
+      // ---------- Rotary Dial Pointer Drag (Mouse + Touch) ----------
       let draggingKnob = false;
-      let startY = 0;
-      let startVal = -85;
+      let knobStartY = 0;
+      let knobStartVal = 0;
 
-      function startKnobDrag(y) {
+      function startKnobDrag(clientY) {
         draggingKnob = true;
-        startY = y;
-        startVal = state.noiseStrength;
+        knobStartY = clientY;
+        knobStartVal = state.noiseStrength;
       }
 
-      function moveKnobDrag(y) {
+      function moveKnobDrag(clientY) {
         if (!draggingKnob) return;
-        const delta = Math.round((startY - y) * 1.1);
-        state.noiseStrength = Math.max(-100, Math.min(100, startVal + delta));
-        if (state.noiseStrength !== 0 && !state.noise) state.noise = true;
-        updateKnobUI(state.noiseStrength);
-        updateLiveNodes();
-        scheduleBufferRecompute();
+        const delta = (knobStartY - clientY) * 1.4;
+        const next = Math.round(Math.max(-100, Math.min(100, knobStartVal + delta)));
+        if (isFinite(next) && next !== state.noiseStrength) {
+          state.noiseStrength = next;
+          updateKnobUI(state.noiseStrength);
+          updateLiveNodes();
+          scheduleBufferRecompute();
+        }
       }
 
-      noiseKnobBody.addEventListener('mousedown', (e) => { startKnobDrag(e.clientY); e.preventDefault(); });
-      window.addEventListener('mousemove', (e) => moveKnobDrag(e.clientY));
-      window.addEventListener('mouseup', () => { draggingKnob = false; });
-
-      noiseKnobBody.addEventListener('touchstart', (e) => { startKnobDrag(e.touches[0].clientY); e.preventDefault(); }, { passive: false });
-      window.addEventListener('touchmove', (e) => { if (draggingKnob) moveKnobDrag(e.touches[0].clientY); }, { passive: false });
-      window.addEventListener('touchend', () => { draggingKnob = false; });
+      noiseKnobBody.addEventListener('pointerdown', (e) => {
+        startKnobDrag(e.clientY);
+        if (noiseKnobBody.setPointerCapture) noiseKnobBody.setPointerCapture(e.pointerId);
+        e.preventDefault();
+      });
+      window.addEventListener('pointermove', (e) => {
+        if (draggingKnob) moveKnobDrag(e.clientY);
+      });
+      window.addEventListener('pointerup', () => { draggingKnob = false; });
+      window.addEventListener('pointercancel', () => { draggingKnob = false; });
 
       noiseKnobBody.addEventListener('wheel', (e) => {
         e.preventDefault();
@@ -1891,6 +2083,36 @@
         updateLiveNodes();
       });
 
+      // Voice Control / Stem Isolation buttons & slider
+      document.querySelectorAll('.vc-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.voiceControl = btn.dataset.vc;
+          state.bypass = false;
+          syncAllUI();
+          updateLiveNodes();
+          scheduleBufferRecompute();
+          showToast(`Voice Control: ${btn.textContent}`);
+        });
+      });
+
+      isolationStrengthSlider.addEventListener('input', () => {
+        state.isolationStrength = Number(isolationStrengthSlider.value);
+        isolationStrengthLabel.textContent = `${state.isolationStrength}%`;
+        updateLiveNodes();
+        scheduleBufferRecompute();
+      });
+
+      // Voice Character Tone Modes
+      document.querySelectorAll('.char-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.voiceChar = btn.dataset.char;
+          state.bypass = false;
+          syncAllUI();
+          updateLiveNodes();
+          showToast(`Voice Character: ${CHAR_PROFILES[state.voiceChar].label}`);
+        });
+      });
+
       // Tabs
       tabCleanup.addEventListener('click', () => {
         tabCleanup.classList.add('active');
@@ -1915,9 +2137,10 @@
           Object.assign(state, p);
           state.bypass = (btn.dataset.preset === 'raw');
           syncAllUI();
+          refreshSilentRegions();
           updateLiveNodes();
           scheduleBufferRecompute();
-          showToast(`Preset: ${btn.textContent}`);
+          showToast(`Preset applied: ${btn.textContent}`);
         });
       });
 
